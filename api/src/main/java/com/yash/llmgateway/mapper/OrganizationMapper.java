@@ -1,7 +1,7 @@
 package com.yash.llmgateway.mapper;
 
-import com.yash.llmgateway.dto.OrganizationRequest;
-import com.yash.llmgateway.dto.OrganizationResponse;
+import com.yash.llmgateway.dto.request.OrganizationRequest;
+import com.yash.llmgateway.dto.response.OrganizationResponse;
 import com.yash.llmgateway.entity.Organization;
 import org.springframework.context.annotation.Configuration;
 

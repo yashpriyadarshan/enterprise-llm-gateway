@@ -1,8 +1,8 @@
 package com.yash.llmgateway.controller;
 
-import com.yash.llmgateway.dto.OrganizationRequest;
-import com.yash.llmgateway.dto.OrganizationResponse;
-import com.yash.llmgateway.entity.Organization;
+import com.yash.llmgateway.dto.response.ApiResponse;
+import com.yash.llmgateway.dto.request.OrganizationRequest;
+import com.yash.llmgateway.dto.response.OrganizationResponse;
 import com.yash.llmgateway.service.OrganizationService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -18,7 +18,11 @@ public class OrganizationController {
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public OrganizationResponse createOrganization(@Valid @RequestBody OrganizationRequest request) {
-        return organizationService.createOrganization(request);
+    public ApiResponse<OrganizationResponse> createOrganization(@Valid @RequestBody OrganizationRequest request) {
+        return ApiResponse.<OrganizationResponse>builder()
+                .success(true)
+                .message("Organization created successfully")
+                .data(organizationService.createOrganization(request))
+                .build();
     }
 }

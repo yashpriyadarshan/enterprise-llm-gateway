@@ -1,4 +1,4 @@
-package com.yash.llmgateway.dto;
+package com.yash.llmgateway.dto.request;
 
 import jakarta.validation.constraints.NotBlank;
 

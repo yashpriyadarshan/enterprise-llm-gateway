@@ -1,8 +1,9 @@
 package com.yash.llmgateway.service;
 
-import com.yash.llmgateway.dto.OrganizationRequest;
-import com.yash.llmgateway.dto.OrganizationResponse;
+import com.yash.llmgateway.dto.request.OrganizationRequest;
+import com.yash.llmgateway.dto.response.OrganizationResponse;
 import com.yash.llmgateway.entity.Organization;
+import com.yash.llmgateway.exception.ResourceAlreadyExistsException;
 import com.yash.llmgateway.mapper.OrganizationMapper;
 import com.yash.llmgateway.repository.OrganizationRepository;
 import lombok.RequiredArgsConstructor;
@@ -18,7 +19,7 @@ public class OrganizationService {
     public OrganizationResponse createOrganization(OrganizationRequest request) {
 
         if(repository.existsByName(request.name())) {
-            throw new RuntimeException("Organization already exists");
+            throw new ResourceAlreadyExistsException("Organization already exists");
         }
 
         Organization organization = organizationMapper.toEntity(request);

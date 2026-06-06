@@ -1,4 +1,4 @@
-package com.yash.llmgateway.dto;
+package com.yash.llmgateway.dto.response;
 
 import java.util.UUID;
 
