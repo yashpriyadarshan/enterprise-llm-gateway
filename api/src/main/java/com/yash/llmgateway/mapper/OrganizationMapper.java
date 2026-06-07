@@ -3,9 +3,9 @@ package com.yash.llmgateway.mapper;
 import com.yash.llmgateway.dto.request.OrganizationRequest;
 import com.yash.llmgateway.dto.response.OrganizationResponse;
 import com.yash.llmgateway.entity.Organization;
-import org.springframework.context.annotation.Configuration;
+import org.springframework.stereotype.Component;
 
-@Configuration
+@Component
 public class OrganizationMapper {
 
     public Organization toEntity(OrganizationRequest request) {

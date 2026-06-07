@@ -2,6 +2,7 @@ package com.yash.llmgateway.service;
 
 import com.yash.llmgateway.dto.request.CreateClientRequest;
 import com.yash.llmgateway.dto.response.CreateClientResponse;
+import com.yash.llmgateway.entity.Client;
 import com.yash.llmgateway.entity.Organization;
 import com.yash.llmgateway.exception.ResourceAlreadyExistsException;
 import com.yash.llmgateway.exception.ResourceNotFoundException;
@@ -11,10 +12,12 @@ import com.yash.llmgateway.repository.OrganizationRepository;
 import com.yash.llmgateway.util.security.ApiKeyGenerator;
 import com.yash.llmgateway.util.security.HashUtil;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
 import java.util.UUID;
 
+@Slf4j
 @Service
 @RequiredArgsConstructor
 public class ClientService {
@@ -38,6 +41,14 @@ public class ClientService {
             throw new ResourceAlreadyExistsException("Client with name " + request.name() + " already exists");
         }
 
-        return null;
+        String apiKey = apiKeyGenerator.generate();
+
+        String apiKeyHash = hashUtil.sha256(apiKey);
+
+        Client client = clientMapper.toEntity(request, organization, apiKeyHash);
+
+        Client saved = clientRepository.save(client);
+
+        return clientMapper.toResponse(saved, apiKey);
     }
 }
